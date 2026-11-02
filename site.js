@@ -1,6 +1,6 @@
 /* Atlanta Media Co. — shared header, footer and interactions */
 const SITE = {
-  booking: "https://order.atlantamediaco.com/order/atlmediaco/media",
+  booking: "https://atlanta-media-co-2.aryeo.com/order",
   email: "info@atlantamediaco.com",
   reviewsUrl: "https://maps.google.com/?cid=7793355568307794385",
   instagram: "https://www.instagram.com/atlantamediaco/", youtube: "#", linkedin: "#"

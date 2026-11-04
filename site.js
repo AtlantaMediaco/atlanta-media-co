@@ -160,6 +160,30 @@ const reels = [
     box.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(front + (dx < 0 ? 1 : -1)); x0 = null; });
   });
 
+  /* ---------- listing films: autoplay muted, sound button, play only on screen ---------- */
+  const films = $$(".film-frame");
+  const vm = (f, method, value) => $("iframe", f).contentWindow.postMessage(JSON.stringify(value === undefined ? {method} : {method, value}), "https://player.vimeo.com");
+  const SND = {
+    off:`<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`,
+    on:`<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/></svg>`
+  };
+  const mute = f => { const b = $(".film-snd", f); vm(f, "setVolume", 0); b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "Turn sound on"); b.innerHTML = SND.off; };
+  films.forEach(f => {
+    const b = $(".film-snd", f);
+    b.innerHTML = SND.off;
+    b.addEventListener("click", () => {
+      if (b.getAttribute("aria-pressed") === "true") return mute(f);
+      films.forEach(o => { if (o !== f) mute(o); });
+      vm(f, "setCurrentTime", 0); vm(f, "setMuted", false); vm(f, "setVolume", 1); vm(f, "play");
+      b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", "Turn sound off"); b.innerHTML = SND.on;
+    });
+  });
+  const fio = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) vm(en.target, "play");
+    else { vm(en.target, "pause"); mute(en.target); }
+  }), {threshold:.25});
+  films.forEach(f => $("iframe", f).addEventListener("load", () => fio.observe(f)));
+
   /* ---------- gallery + lightbox ---------- */
   const gal = $("[data-gallery]");
   if (gal) {

@@ -467,7 +467,7 @@ a.chip:hover{background:var(--txt);color:var(--ink)}
 .pkg-img{position:relative;aspect-ratio:3/2;background:var(--ink-3) center/cover}
 .pkg-badge{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 .pkg-body{display:flex;flex-direction:column;flex:1;padding:24px 22px 24px}
-.pkg h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;min-height:2.4em;display:flex;align-items:flex-end}
+.pkg h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;min-height:2.4em;display:flex;align-items:flex-end}
 @media(max-width:620px){.pkg h3{min-height:0}}
 .pkg-price{margin:14px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .pkg-price small{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--txt-mute)}

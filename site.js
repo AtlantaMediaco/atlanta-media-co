@@ -27,6 +27,7 @@ const reels = [
     <nav class="nav" aria-label="Main">
       <div class="dd"><button type="button">Our Work</button><div class="dd-menu">${work}</div></div>
       <a href="/#services">Services</a>
+      <a href="pricing">Pricing</a>
       <a href="guarantee">Our Guarantee</a>
       <a href="client-care">Client Care</a>
       <a href="/#reviews">Reviews</a>
@@ -39,6 +40,7 @@ const reels = [
   <nav class="mnav" id="mnav" aria-label="Mobile">
     <details><summary>Our Work</summary>${work}</details>
     <a href="/#services">Services</a>
+    <a href="pricing">Pricing</a>
     <a href="guarantee">Our Guarantee</a>
     <a href="client-care">Client Care</a>
     <a href="/#reviews">Reviews</a>
@@ -71,7 +73,7 @@ const reels = [
         <a class="em" href="mailto:${SITE.email}">${SITE.email}</a>
       </div>
       <div class="foot-cols">
-        <div><h4>Studio</h4><a href="${SITE.booking}">Book a Shoot</a><a href="client-care">Client Care</a><a href="guarantee">Our Guarantee</a><a href="${SITE.reviewsUrl}">Google Reviews</a><a href="mailto:${SITE.email}">Contact</a></div>
+        <div><h4>Studio</h4><a href="${SITE.booking}">Book a Shoot</a><a href="pricing">Pricing</a><a href="client-care">Client Care</a><a href="guarantee">Our Guarantee</a><a href="${SITE.reviewsUrl}">Google Reviews</a><a href="mailto:${SITE.email}">Contact</a></div>
         <div><h4>Our Work</h4>${work}</div>
         ${socials}
       </div>

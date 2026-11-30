@@ -497,3 +497,20 @@ a.chip:hover{background:var(--txt);color:var(--ink)}
 .plist b{font-family:var(--serif);font-weight:600;font-size:1.15rem;white-space:nowrap}
 @media(max-width:960px){.alc{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.alc{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;margin:44px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 4px;cursor:pointer;list-style:none;font-family:var(--serif);font-weight:500;font-size:1.2rem;letter-spacing:.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 auto;font-family:var(--sans);font-size:1.3rem;color:var(--brass)}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 4px 22px;color:var(--txt-mute);font-size:.94rem;max-width:760px}
+.faq a{text-decoration:underline}
+.hdr-tel{font-size:.7rem;font-weight:500;letter-spacing:.14em;color:var(--txt);opacity:.85;white-space:nowrap}
+.hdr-tel:hover{opacity:1;color:var(--brass)}
+.nav > a,.nav .dd > button{white-space:nowrap}
+@media(max-width:1240px){.nav{gap:16px;margin-left:20px}.nav > a,.nav .dd > button{letter-spacing:.14em}.hdr-tel{display:none}}
+@media(max-width:1100px){.nav > a[href="/#reviews"]{display:none}}
+@media(min-width:961px) and (max-width:1060px){.nav{gap:12px;margin-left:12px}.nav > a,.nav .dd > button{letter-spacing:.1em}.hdr .btn{padding:.6rem .9rem;letter-spacing:.14em}}
+.foot-card a.tel{display:block;font-family:var(--serif);font-size:1.25rem;margin-bottom:4px}

@@ -19,71 +19,11 @@ const reels = [
   const $$ = (s, el=document) => [...el.querySelectorAll(s)];
   const here = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
 
-  /* ---------- header ---------- */
-  const work = `<a href="listing-photography">Listing Photography</a><a href="editorial-photography">Editorial Photography</a><a href="cinematic-video">Cinematic Video</a>`;
-  document.body.insertAdjacentHTML("afterbegin", `
-  <header class="hdr" id="hdr">
-    <a class="wm" href="/" aria-label="Atlanta Media Co. home"><b>ATLANTA</b><small>MEDIA CO.</small></a>
-    <nav class="nav" aria-label="Main">
-      <div class="dd"><button type="button">Our Work</button><div class="dd-menu">${work}</div></div>
-      <a href="/#services">Services</a>
-      <a href="pricing">Pricing</a>
-      <a href="guarantee">Our Guarantee</a>
-      <a href="client-care">Client Care</a>
-      <a href="/#reviews">Reviews</a>
-    </nav>
-    <div class="hdr-r">
-      <a class="btn" href="${SITE.booking}">Book a Shoot</a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-  </header>
-  <nav class="mnav" id="mnav" aria-label="Mobile">
-    <details><summary>Our Work</summary>${work}</details>
-    <a href="/#services">Services</a>
-    <a href="pricing">Pricing</a>
-    <a href="guarantee">Our Guarantee</a>
-    <a href="client-care">Client Care</a>
-    <a href="/#reviews">Reviews</a>
-    <a class="btn btn-solid" href="${SITE.booking}">Book a Shoot</a>
-  </nav>`);
-
-  /* ---------- footer ---------- */
-  const ig = `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>`;
-  const yt = `<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>`;
-  const li = `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.1M12 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M12 10.5V16"/></svg>`;
+  /* header + footer are written into each page's HTML (so Google and AI crawlers can read them) */
+  const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
   const has = u => u && u !== "#";
-  const soc = [["instagram", "Instagram", ig], ["youtube", "YouTube", yt], ["linkedin", "LinkedIn", li]]
-    .filter(([k]) => has(SITE[k])).map(([k, n, svg]) => `<a href="${SITE[k]}" aria-label="${n}">${svg}</a>`).join("");
-  const socials = soc ? `<div><h4>Follow</h4><div class="socials">${soc}</div></div>` : "";
-  document.body.insertAdjacentHTML("beforeend", `
-  <section class="news">
-    <span class="eyebrow">Stay in the loop</span>
-    <h2 class="h-lg">Get on <em>the list</em></h2>
-    <p>New work and listing-marketing tips from Victor, straight to your inbox.</p>
-    <form id="newsForm">
-      <input type="email" placeholder="Email address" aria-label="Email address" required>
-      <button aria-label="Subscribe">&rarr;</button>
-    </form>
-  </section>
-  <footer class="foot">
-    <div class="foot-grid">
-      <div class="foot-card">
-        <h2>Ready for your<br>next listing?</h2>
-        <a class="btn btn-ink" href="${SITE.booking}">Book a Shoot</a>
-        <a class="em" href="mailto:${SITE.email}">${SITE.email}</a>
-      </div>
-      <div class="foot-cols">
-        <div><h4>Studio</h4><a href="${SITE.booking}">Book a Shoot</a><a href="pricing">Pricing</a><a href="client-care">Client Care</a><a href="guarantee">Our Guarantee</a><a href="${SITE.reviewsUrl}">Google Reviews</a><a href="mailto:${SITE.email}">Contact</a></div>
-        <div><h4>Our Work</h4>${work}</div>
-        ${socials}
-      </div>
-    </div>
-    <div class="foot-base"><span>© ${new Date().getFullYear()} Atlanta Media Co.</span><span>Real estate photo &amp; video · Atlanta, GA</span></div>
-  </footer>
-  <a class="totop" id="totop" href="#top" aria-label="Back to top">&uarr;<span>Back to top</span></a>`);
 
   /* ---------- social links + newsletter ---------- */
-  if (!socials) $(".foot-cols").classList.add("two");
   $$("[data-ig]").forEach(a => { if (has(SITE.instagram)) { a.href = SITE.instagram; a.target = "_blank"; a.rel = "noopener"; } else a.closest(".btns").remove(); });
   $("#newsForm").addEventListener("submit", e => {
     e.preventDefault();
@@ -165,9 +105,8 @@ const reels = [
   /* ---------- gallery + lightbox ---------- */
   const gal = $("[data-gallery]");
   if (gal) {
-    const [prefix, count] = gal.dataset.gallery.split(":");
-    const files = Array.from({length:+count}, (_, k) => `${prefix}-${String(k+1).padStart(2,"0")}.jpg`);
-    gal.innerHTML = files.map((f, k) => `<a href="${A(f)}" data-k="${k}"><img src="${A("thumbs/" + f)}" alt="" loading="lazy"></a>`).join("");
+    /* photos are listed in the page HTML; build the list from them */
+    const files = $$("a", gal).map(a => a.getAttribute("href"));
     document.body.insertAdjacentHTML("beforeend", `<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><img alt=""><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&larr;</button><button class="nx" aria-label="Next">&rarr;</button><div class="ct"></div></div>`);
     const lb = $("#lb"), img = $("img", lb), ct = $(".ct", lb);
     let k = 0;

@@ -581,3 +581,13 @@ a.chip:hover{background:var(--txt);color:var(--ink)}
 .hero-foot small{color:var(--ink-mute)}
 .hero .h-xl em,.hero .h-lg em{background:radial-gradient(135% 130% at 26% 16%,rgba(255,249,224,.98) 0%,rgba(255,244,205,0) 44%),linear-gradient(96deg,#7c5810 0%,#c99a34 15%,#f7e08d 31%,#ffe479 47%,#c99b34 63%,#f4d77e 80%,#8f6a1a 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3)) drop-shadow(0 0 12px rgba(240,201,95,.25))}
 .people.solo{grid-template-columns:1fr;max-width:420px}
+/* hero → page: long, eased fade at the very bottom (no dark band, no hard line) */
+.hero::after{background:linear-gradient(180deg,rgba(251,249,245,0) calc(100% - 260px),rgba(251,249,245,0.01) calc(100% - 240px),rgba(251,249,245,0.04) calc(100% - 220px),rgba(251,249,245,0.09) calc(100% - 200px),rgba(251,249,245,0.17) calc(100% - 180px),rgba(251,249,245,0.28) calc(100% - 160px),rgba(251,249,245,0.41) calc(100% - 140px),rgba(251,249,245,0.55) calc(100% - 120px),rgba(251,249,245,0.68) calc(100% - 100px),rgba(251,249,245,0.8) calc(100% - 80px),rgba(251,249,245,0.89) calc(100% - 60px),rgba(251,249,245,0.95) calc(100% - 40px),rgba(251,249,245,0.985) calc(100% - 20px),rgba(251,249,245,1) 100%),linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.25) 38%,rgba(11,10,9,.4) 100%)}
+.hero.short::after{background:linear-gradient(180deg,rgba(251,249,245,0) calc(100% - 260px),rgba(251,249,245,0.01) calc(100% - 240px),rgba(251,249,245,0.04) calc(100% - 220px),rgba(251,249,245,0.09) calc(100% - 200px),rgba(251,249,245,0.17) calc(100% - 180px),rgba(251,249,245,0.28) calc(100% - 160px),rgba(251,249,245,0.41) calc(100% - 140px),rgba(251,249,245,0.55) calc(100% - 120px),rgba(251,249,245,0.68) calc(100% - 100px),rgba(251,249,245,0.8) calc(100% - 80px),rgba(251,249,245,0.89) calc(100% - 60px),rgba(251,249,245,0.95) calc(100% - 40px),rgba(251,249,245,0.985) calc(100% - 20px),rgba(251,249,245,1) 100%),linear-gradient(180deg,rgba(11,10,9,.66) 0%,rgba(11,10,9,.5) 100%)}
+.hero{min-height:calc(100svh + 200px);padding-bottom:310px}
+.hero.short{min-height:calc(78svh + 200px)}
+.hero.intro{padding-bottom:calc(clamp(92px,11vh,118px) + 200px)}
+.hero-foot{bottom:226px}
+.hero-foot .caps{color:#fff}
+.hero-foot small{color:rgba(255,255,255,.6)}
+.subnav{background:rgba(251,249,245,.94)}

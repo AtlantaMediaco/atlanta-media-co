@@ -514,3 +514,70 @@ a.chip:hover{background:var(--txt);color:var(--ink)}
 @media(max-width:1100px){.nav > a[href="/#reviews"]{display:none}}
 @media(min-width:961px) and (max-width:1060px){.nav{gap:12px;margin-left:12px}.nav > a,.nav .dd > button{letter-spacing:.1em}.hdr .btn{padding:.6rem .9rem;letter-spacing:.14em}}
 .foot-card a.tel{display:block;font-family:var(--serif);font-size:1.25rem;margin-bottom:4px}
+
+/* =================================================================
+   LIGHT THEME — inverted palette (cream page, ink type)
+   ================================================================= */
+:root{
+  --ink:#fbf9f5;          /* page background (was near-black) */
+  --ink-2:#ffffff;        /* cards */
+  --ink-3:#f1ebe0;        /* inputs / image placeholders */
+  --cream:#efe7da;        /* accent bands: warm sand */
+  --paper:#fbf9f5;
+  --brass:#9c7430;
+  --brass-2:#86622a;
+  --txt:#1d1a16;
+  --txt-mute:#6a6257;
+  --txt-dim:#8a8276;
+  --line:rgba(29,26,22,.12);
+  --line-2:rgba(29,26,22,.24);
+}
+/* gold type: use the deeper gold so it reads on light paper */
+.gold,.h-lg em,.h-xl em{background:linear-gradient(96deg,#6b4a0c 0%,#a87d24 20%,#d4ab4a 42%,#a87d24 64%,#c99a34 82%,#7c5810 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+.check::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14.5 7' fill='none' stroke='%231d1a16' stroke-width='1.6'/%3E%3C/svg%3E")}
+
+/* solid buttons become dark ink on the light page */
+.btn-solid,.totop,.pkg-badge{background:var(--ink-txt);color:#fff;border-color:var(--ink-txt)}
+.btn-solid:hover{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn:hover,a.chip:hover,.subnav .chip.on,.ph-arrow:hover{color:#fff}
+.totop{box-shadow:0 10px 30px rgba(29,26,22,.2)}
+
+/* header: white over the hero video, ink once it turns solid */
+.hdr.solid,.hdr.open{background:rgba(251,249,245,.94)}
+.hdr:not(.solid):not(.open) .wm,
+.hdr:not(.solid):not(.open) .nav > a,
+.hdr:not(.solid):not(.open) .nav .dd > button,
+.hdr:not(.solid):not(.open) .hdr-tel,
+.hdr:not(.solid):not(.open) > .hdr-r .btn{color:#fff}
+.hdr:not(.solid):not(.open) > .hdr-r .btn{border-color:rgba(255,255,255,.5)}
+.hdr:not(.solid):not(.open) > .hdr-r .btn:hover{background:#fff;color:var(--ink-txt);border-color:#fff}
+.hdr.solid .wm,.hdr.open .wm{color:var(--ink-txt)}
+.hdr.solid .burger span,.hdr.open .burger span{background:var(--ink-txt)}
+.dd-menu{background:rgba(255,255,255,.98);box-shadow:0 20px 50px rgba(29,26,22,.12)}
+.mnav{background:var(--paper)}
+
+/* hero + photo overlays keep white type */
+.btn-glass{color:#fff}
+.btn-glass:hover{background:#fff;color:var(--ink-txt);border-color:#fff}
+.hero::after{background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.25) 38%,rgba(11,10,9,.35) 82%,var(--ink) 100%)}
+.hero.short::after{background:linear-gradient(180deg,rgba(11,10,9,.66) 0%,rgba(11,10,9,.5) 80%,var(--ink) 100%)}
+.collage::after{background:radial-gradient(ellipse at center,rgba(11,10,9,.45) 0%,rgba(11,10,9,.6) 60%,var(--ink) 100%)}
+.ph-arrow{background:rgba(255,255,255,.9)}
+
+/* splash + numbers */
+.loader .lname,.stat b,.pkg-price b{color:var(--ink-txt)}
+.stats{background:var(--cream)}
+
+/* lightbox and promo pop-up */
+.lb button{color:#fff;border-color:rgba(255,255,255,.3)}
+.lb .ct{color:rgba(255,255,255,.6)}
+.promo{background:rgba(29,26,22,.45)}
+.promo-img .stamp{color:#fff}
+.promo-x{background:rgba(255,255,255,.9)}
+.promo-err{color:#b4532a}
+.promo-card{box-shadow:0 40px 80px rgba(29,26,22,.25)}
+.review,.step,.icard,.pkg,.check{box-shadow:0 10px 30px rgba(29,26,22,.05)}
+.hero-foot .caps{color:var(--ink-txt)}
+.hero-foot small{color:var(--ink-mute)}
+.hero .h-xl em,.hero .h-lg em{background:radial-gradient(135% 130% at 26% 16%,rgba(255,249,224,.98) 0%,rgba(255,244,205,0) 44%),linear-gradient(96deg,#7c5810 0%,#c99a34 15%,#f7e08d 31%,#ffe479 47%,#c99b34 63%,#f4d77e 80%,#8f6a1a 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3)) drop-shadow(0 0 12px rgba(240,201,95,.25))}
+.people.solo{grid-template-columns:1fr;max-width:420px}

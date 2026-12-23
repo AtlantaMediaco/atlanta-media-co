@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/client-gallery", "destination": "https://amc-gallery.vercel.app/client-gallery" },
+    { "source": "/client-gallery/:path*", "destination": "https://amc-gallery.vercel.app/client-gallery/:path*" }
+  ]
 }
